@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wessex Fabrications Ltd | Architectural & Structural Steelwork</title>
+  <meta name="description" content="Precision architectural & structural steelwork: design, fabrication, and installation." />
+  <meta name="theme-color" content="#00E0FF" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0f14;--surface:#10161e;--card:#121b25;--fg:#e6eef8;--muted:#9bb1c8;
+      --accent:#00e0ff;--accent-2:#6ce5ff;--ring:rgba(0,224,255,.35);--shadow:0 10px 30px rgba(0,0,0,.35)
+    }
+    @media (prefers-color-scheme: light){
+      :root{--bg:#f7fbff;--surface:#ecf4ff;--card:#ffffff;--fg:#0e1116;--muted:#4c5b6a;--accent:#0077ff;--accent-2:#53a3ff;--ring:rgba(0,119,255,.25);--shadow:0 10px 24px rgba(0,0,0,.12)}
+    }
+    *{box-sizing:border-box} html,body{margin:0;padding:0}
+    body{
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      background: radial-gradient(1200px 400px at 10% -5%, rgba(0,224,255,.08), transparent),
+                  radial-gradient(1200px 400px at 110% 0%, rgba(108,229,255,.08), transparent),
+                  var(--bg);
+      color:var(--fg);line-height:1.6
+    }
+    img{max-width:100%;display:block} a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:1200px;margin-inline:auto;padding:clamp(16px,2vw,24px)}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,2.2vw,32px)}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,2.2vw,32px)}
+    @media (max-width:900px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    .site-header{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:linear-gradient(180deg, rgba(16,22,30,.8), rgba(16,22,30,.4));border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav-wrap{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:800;letter-spacing:.3px}
+    .brand svg{width:28px;height:28px}
+    .nav{display:flex;align-items:center;gap:18px}
+    .nav a{color:var(--fg)}
+    .nav .btn{margin-left:6px}
+    .nav-toggle,.theme-toggle{background:transparent;color:var(--fg);border:1px solid rgba(255,255,255,.2);padding:8px 10px;border-radius:8px}
+    .nav-toggle{display:none}
+    @media (max-width:820px){
+      .nav{position:absolute;right:16px;top:64px;flex-direction:column;background:var(--surface);padding:16px;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);display:none}
+      .nav[open]{display:flex}
+      .nav-toggle{display:inline-block}
+    }
+    .btn{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#001018;font-weight:700;padding:12px 18px;border-radius:12px;border:none;box-shadow:0 8px 20px var(--ring);transition:transform .12s ease,filter .2s ease}
+    .btn:hover{transform:translateY(-1px);text-decoration:none;filter:saturate(1.1)}
+    .btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);box-shadow:none}
+    .hero{position:relative;overflow:hidden}
+    .hero .container{padding-top:clamp(40px,7vw,100px);padding-bottom:clamp(20px,4vw,40px)}
+    .hero-badge{display:inline-block;padding:6px 10px;border:1px solid rgba(255,255,255,.2);border-radius:999px;font-size:.9rem;color:var(--muted);backdrop-filter:blur(8px)}
+    h1{font-size:clamp(2rem,4.2vw,4rem);line-height:1.1;margin:.6em 0}
+    h2{font-size:clamp(1.4rem,2.6vw,2.2rem);line-height:1.2;margin:.2em 0 .4em}
+    h3{margin:.2em 0 .2em}
+    .lede{color:var(--muted);font-size:clamp(1rem,1.4vw,1.25rem)}
+    .hero .cta{display:flex;gap:12px;margin:18px 0 12px}
+    .hero-stats{display:flex;gap:22px;color:var(--muted);margin-top:16px}
+    .stat{color:var(--fg);font-weight:800;font-size:1.3rem}
+    .hero-art{position:absolute;inset:auto 0 0 0;height:220px;opacity:.8;pointer-events:none}
+    .strip{border-block:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,0))}
+    .marquee{display:flex;gap:32px;white-space:nowrap;font-weight:700;color:var(--muted);opacity:.9}
+    .marquee span{display:inline-block;padding:10px 0}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:clamp(16px,1.8vw,22px);box-shadow:var(--shadow)}
+    .features .card{transition:transform .15s ease, box-shadow .2s ease}
+    .features .card:hover{transform:translateY(-3px);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+    .icon{width:40px;height:40px}
+    .panel{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(20px,2.2vw,32px);align-items:center}
+    .panel img{border-radius:16px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0))}
+    @media (max-width:900px){.panel{grid-template-columns:1fr}}
+    .projects-preview .project-card{display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);text-decoration:none;color:inherit}
+    .project-card img{aspect-ratio:16/10;object-fit:cover;background:#0a0a0a}
+    .pc-copy{padding:16px}.pc-copy p{color:var(--muted)}
+    .cta-bar{margin-top:28px;padding:24px 0;border-top:1px solid rgba(255,255,255,.06)}
+    .page-hero{padding:clamp(40px,5vw,72px) 0;background:linear-gradient(90deg, rgba(0,0,0,.0), rgba(255,255,255,.02));border-bottom:1px solid rgba(255,255,255,.06)}
+    .list-plain{list-style:none;margin:0;padding:0}
+    .site-footer{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.06)}
+    .site-footer .fineprint{border-top:1px solid rgba(255,255,255,.06)}
+    [data-animate]{opacity:0;transform:translateY(8px);transition:all .4s ease}
+    [data-animate].in{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#top" aria-label="Wessex Fabrications">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M4 44 L32 8 L60 44 L32 56 Z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M16 40 H48" stroke="currentColor" stroke-width="4"/><path d="M24 28 H40" stroke="currentColor" stroke-width="4"/></svg>
+        <span>Wessex Fabrications</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav id="nav" class="nav">
+        <a href="#services">Services</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a class="btn" href="#contact">Contact</a>
+        <button class="theme-toggle" aria-label="Toggle theme">◐</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-badge">Steelwork • Fabrication • Installation</div>
+        <h1>Precision steelwork for the built environment.</h1>
+        <p class="lede">From architectural features to heavy structural frameworks, we design, fabricate and install steel that looks sharp and lasts decades.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Start a project</a>
+          <a class="btn ghost" href="#projects">See our work</a>
+        </div>
+        <div class="hero-stats" role="list">
+          <div role="listitem"><span class="stat">25+</span> years expertise</div>
+          <div role="listitem"><span class="stat">1000+</span> tonnes/year capacity</div>
+          <div role="listitem"><span class="stat">100%</span> on-time installs</div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="glow" x1="0" x2="1">
+              <stop offset="0" stop-color="var(--accent)"/>
+              <stop offset="1" stop-color="var(--accent-2)"/>
+            </linearGradient>
+            <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+              <path d="M60 0 H0 V60" fill="none" stroke="currentColor" opacity="0.12"/>
+            </pattern>
+          </defs>
+          <rect width="1200" height="500" fill="url(#grid)"></rect>
+          <g stroke="url(#glow)" stroke-width="3" opacity="0.7">
+            <path d="M50,420 L350,120 L650,420 L950,120 L1150,420" fill="none"/>
+            <path d="M200,460 L500,160 L800,460" fill="none"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="container marquee">
+        <span>Beams</span><span>Staircases</span><span>Balustrades</span><span>Mezzanines</span><span>Handrails</span><span>Platforms</span><span>Frames</span>
+      </div>
+    </section>
+
+    <section id="services" class="features container grid-3">
+      <article class="card" data-animate>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M6 22 H58 V42 H6 Z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M12 26 H52" stroke="currentColor" stroke-width="4"/><path d="M12 38 H52" stroke="currentColor" stroke-width="4"/></svg>
+        </div>
+        <h3>Structural</h3>
+        <p>Primary & secondary steel, RSJs, frames, mezzanines—detail design, fabrication and site install.</p>
+      </article>
+      <article class="card" data-animate>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M8 56 L56 8" stroke="currentColor" stroke-width="4"/><circle cx="24" cy="40" r="8" fill="none" stroke="currentColor" stroke-width="4"/><path d="M34 30 L50 14" stroke="currentColor" stroke-width="4"/><path d="M46 48 L58 60" stroke="currentColor" stroke-width="4"/></svg>
+        </div>
+        <h3>Fabrication</h3>
+        <p>Certified welding, laser/plasma cutting, folding, drilling, finishing and on-site modifications.</p>
+      </article>
+      <article class="card" data-animate>
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="10" fill="none" stroke="currentColor" stroke-width="4"/><rect x="16" y="16" width="32" height="32" fill="none" stroke="currentColor" stroke-width="4"/></svg>
+        </div>
+        <h3>Architectural</h3>
+        <p>Staircases, balustrades, canopies & bespoke metalwork with premium finishes.</p>
+      </article>
+    </section>
+
+    <section class="panel container" id="about">
+      <div class="panel-media">
+        <!-- Placeholder "workshop" image; replace with a real photo -->
+        <img alt="Workshop" src="data:image/svg+xml;utf8,
+          <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900'>
+            <rect width='1600' height='900' fill='%230b0f14'/>
+            <g stroke='%233cf' stroke-width='8' opacity='.5' fill='none'>
+              <path d='M50 820 L400 100 L750 820'/>
+              <path d='M300 860 L650 140 L1000 860'/>
+              <path d='M550 900 L900 180 L1250 900'/>
+            </g>
+            <text x='50%' y='95%' fill='%239bb1c8' font-family='Inter' font-size='36' text-anchor='middle'>
+              Replace with workshop photo
+            </text>
+          </svg>">
+      </div>
+      <div class="panel-copy">
+        <h2>Fabrication you can trust.</h2>
+        <p>We work to BS EN 1090 with CE / UKCA marking as required. Our QA covers material traceability, WPS/PQR and weld inspections. Safety-first culture, CSCS & IPAF certified crews.</p>
+        <a class="btn ghost" href="#contact">More about us</a>
+      </div>
+    </section>
+
+    <section id="projects" class="projects-preview container">
+      <h2>Selected projects</h2>
+      <div class="grid-3">
+        <a class="project-card" href="#contact">
+          <img alt="Project 1" src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'>
+              <rect width='800' height='500' fill='%230b0f14'/>
+              <g stroke='%233cf' stroke-width='10' fill='none' opacity='.5'>
+                <path d='M40 460 L280 60 L520 460 L760 60'/>
+              </g>
+              <text x='50%' y='90%' fill='%239bb1c8' font-family='Inter' font-size='24' text-anchor='middle'>
+                Replace with project photo
+              </text>
+            </svg>">
+          <div class="pc-copy"><h3>Riverside Mezzanine</h3><p>2-storey structural steel with architectural stairs & glass balustrade.</p></div>
+        </a>
+        <a class="project-card" href="#contact">
+          <img alt="Project 2" src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'>
+              <rect width='800' height='500' fill='%230b0f14'/>
+              <g stroke='%233cf' stroke-width='10' fill='none' opacity='.5'>
+                <path d='M40 460 L280 60 L520 460 L760 60'/>
+              </g>
+              <text x='50%' y='90%' fill='%239bb1c8' font-family='Inter' font-size='24' text-anchor='middle'>
+                Replace with project photo
+              </text>
+            </svg>">
+          <div class="pc-copy"><h3>City Canopy</h3><p>Weathering steel canopy with integrated lighting.</p></div>
+        </a>
+        <a class="project-card" href="#contact">
+          <img alt="Project 3" src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'>
+              <rect width='800' height='500' fill='%230b0f14'/>
+              <g stroke='%233cf' stroke-width='10' fill='none' opacity='.5'>
+                <path d='M40 460 L280 60 L520 460 L760 60'/>
+              </g>
+              <text x='50%' y='90%' fill='%239bb1c8' font-family='Inter' font-size='24' text-anchor='middle'>
+                Replace with project photo
+              </text>
+            </svg>">
+          <div class="pc-copy"><h3>Stainless Stair</h3><p>Brushed stainless, perforated treads, glass balustrade.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="cta-bar">
+      <div class="container">
+        <h2>Ready when you are.</h2>
+        <p>Send drawings, rough dimensions or just an idea—we’ll advise fast.</p>
+        <!-- EITHER: Use a mailto link -->
+        <p><a class="btn" href="mailto:info@wessexfabrications.example">Email us</a></p>
+        <!-- OR: use FormSubmit by replacing YOUR_EMAIL_HERE below and uncommenting the form
+        <form action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" style="display:none">
+          <input type="hidden" name="_subject" value="Website enquiry">
+          <label>Name <input name="name" required></label>
+          <label>Email <input name="email" type="email" required></label>
+          <label>Phone <input name="phone" type="tel"></label>
+          <label>Message <textarea name="message" rows="5" required></textarea></label>
+          <button class="btn" type="submit">Send</button>
+        </form>
+        -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container grid-3">
+      <div>
+        <h3>Wessex Fabrications Ltd</h3>
+        <p>Architectural & Structural Steelwork</p>
+        <p><strong>CE / UKCA</strong> certified • Fully insured</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul class="list-plain">
+          <li><a href="mailto:info@wessexfabrications.example">info@wessexfabrications.example</a></li>
+          <li><a href="tel:+441112223334">+44 (0)111 222 3334</a></li>
+          <li>Wessex, United Kingdom</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Links</h4>
+        <ul class="list-plain">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container fineprint">
+      <small>© <span id="year"></span> Wessex Fabrications Ltd. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('nav');
+    if (navToggle && nav) {
+      navToggle.addEventListener('click', () => {
+        const open = nav.hasAttribute('open');
+        nav.toggleAttribute('open');
+        navToggle.setAttribute('aria-expanded', String(!open));
+      });
+    }
+    // Theme toggle (light/dark)
+    const themeToggle = document.querySelector('.theme-toggle');
+    if (themeToggle) {
+      themeToggle.addEventListener('click', () => {
+        document.documentElement.toggleAttribute('data-light');
+      });
+    }
+    // Animate on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+    // Footer year
+    const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
